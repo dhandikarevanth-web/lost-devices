@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lost Devices Portal</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+header {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+form {
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+    margin-bottom: 30px;
+}
+
+input, textarea, button {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+button {
+    background: #e60000;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #cc0000;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 6px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+footer {
+    text-align: center;
+    background: #222;
+    color: white;
+    padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Lost Devices Portal</h1>
+    <p>Report lost mobiles & electronic devices</p>
+</header>
+
+<div class="container">
+
+    <form id="lostForm">
+        <h2>Report a Lost Device</h2>
+        <input type="text" id="device" placeholder="Device Name (e.g. iPhone 13)" required>
+        <input type="text" id="brand" placeholder="Brand (e.g. Apple, Samsung)" required>
+        <input type="text" id="location" placeholder="Last Seen Location" required>
+        <input type="text" id="contact" placeholder="Contact Number" required>
+        <textarea id="description" placeholder="Description (color, cover, etc.)"></textarea>
+        <button type="submit">Report Device</button>
+    </form>
+
+    <h2>Reported Lost Devices</h2>
+    <div id="deviceList"></div>
+
+</div>
+
+<footer>
+    <p>© 2026 Lost Devices Portal</p>
+</footer>
+
+<script>
+document.getElementById("lostForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let device = document.getElementById("device").value;
+    let brand = document.getElementById("brand").value;
+    let location = document.getElementById("location").value;
+    let contact = document.getElementById("contact").value;
+    let description = document.getElementById("description").value;
+
+    let card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+        <h3>${device} (${brand})</h3>
+        <p><strong>Last Seen:</strong> ${location}</p>
+        <p><strong>Contact:</strong> ${contact}</p>
+        <p>${description}</p>
+    `;
+
+    document.getElementById("deviceList").appendChild(card);
+
+    document.getElementById("lostForm").reset();
+});
+</script>
+
+</body>
+</html>
